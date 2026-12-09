@@ -34,10 +34,9 @@ rcon exec cfg/gamemode_deathmatch.cfg
 
 **可用版本：**
 
-| 镜像 tag | target | 说明                       |
-| -------- | ------ | -------------------------- |
+| 镜像 tag | target | 说明                         |
+| -------- | ------ | ---------------------------- |
 | `latest` | `base` | CS 1.6 / CZ 服务端，默认死斗 |
-| `1.6-dm` | `base` | 同上，沿用历史 tag           |
 
 **组件版本：**
 
@@ -69,28 +68,28 @@ rcon exec cfg/gamemode_deathmatch.cfg
 例：CS1.6 死亡竞赛：
 
 ```bash
-docker build --target base -t counter-strike:1.6-dm-temp . && \
+docker build --target base -t counter-strike:temp . && \
     docker run --rm -it \
         -p 27015:27015/udp \
         -p 27015:27015/tcp \
-        counter-strike:1.6-dm-temp
+        counter-strike:temp
 ```
 
 镜像启动时执行 `cfg/gamemode_deathmatch.cfg`，默认死斗；用 rcon `exec cfg/gamemode_vanilla.cfg` 切到常规模式：`redm_active 0`、`mp_freeforall 0`、`yb_csdm_mode 0`，保留 10 个 Bot，再 `exec cfg/gamemode_deathmatch.cfg` 切回。
 
 ### 3.2. 运行服务器（Podman）
 
-例：CS1.6 死亡竞赛（1.6-dm-latest）：
+例：CS1.6（默认死斗）：
 
 ```bash
-IMAGE=ghcr.io/hm-gamesrv/counter-strike:1.6-dm-latest
+IMAGE=ghcr.io/hm-gamesrv/counter-strike:latest
 
 if ! podman pull "$IMAGE"; then
     exit 1
 fi
 
 podman run --rm -it \
-    --name counter-strike-1.6-dm \
+    --name counter-strike \
     --userns keep-id \
     --network pasta \
     -p 27015:27015/udp \
