@@ -28,10 +28,10 @@
     },
     "variants": [
         {
-            "key": "1.6-dm",
-            "name": "CS1.6 死亡竞赛",
-            "tag": "1.6-dm",
-            "container": "counter-strike-1.6-dm-server"
+            "key": "latest",
+            "name": "CS1.6 服务端",
+            "tag": "latest",
+            "container": "counter-strike-server"
         }
     ]
 }
